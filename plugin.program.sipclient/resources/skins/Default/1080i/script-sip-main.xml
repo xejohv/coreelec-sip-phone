@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+  <defaultcontrol always="true">1001</defaultcontrol>
+  <coordinates><system>0</system><posx>0</posx><posy>0</posy></coordinates>
+  <controls>
+    <control type="image"><posx>0</posx><posy>0</posy><width>1920</width><height>1080</height>
+      <texture>special://home/addons/plugin.program.sipclient/resources/media/bg.png</texture></control>
+    <control type="label"><posx>140</posx><posy>52</posy><width>900</width><height>60</height>
+      <label>SIP 可视电话</label><font>sipmid</font><textcolor>FFF2F5F8</textcolor><aligny>center</aligny></control>
+    <control type="label" id="1010"><posx>140</posx><posy>112</posy><width>1640</width><height>36</height>
+      <label>正在读取状态…</label><font>siptiny</font><textcolor>FF8896A6</textcolor><aligny>center</aligny></control>
+    <control type="button" id="1001">
+      <posx>140</posx><posy>236</posy><width>520</width><height>200</height>
+      <texturefocus>special://home/addons/plugin.program.sipclient/resources/media/btn_focus.png</texturefocus>
+      <texturenofocus colordiffuse="FF3A4A5E">special://home/addons/plugin.program.sipclient/resources/media/btn.png</texturenofocus>
+      <label></label>
+      <onright>1002</onright><ondown>1004</ondown>
+    </control>
+    <control type="label" id="1101"><posx>140</posx><posy>286</posy><width>520</width><height>52</height>
+      <label>成员1</label><font>sipname</font><textcolor>FFE8F1F6</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1001)</visible></control>
+    <control type="label" id="1201"><posx>140</posx><posy>342</posy><width>520</width><height>44</height>
+      <label>6003</label><font>sipnum</font><textcolor>FF9FB0BF</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1001)</visible></control>
+    <control type="label" id="1301"><posx>140</posx><posy>280</posy><width>520</width><height>116</height>
+      <label></label><font>sipname</font><textcolor>FF06302E</textcolor><align>center</align><aligny>center</aligny>
+      <visible>Control.HasFocus(1001)</visible></control>
+    <control type="button" id="1002">
+      <posx>700</posx><posy>236</posy><width>520</width><height>200</height>
+      <texturefocus>special://home/addons/plugin.program.sipclient/resources/media/btn_focus.png</texturefocus>
+      <texturenofocus colordiffuse="FF3A4A5E">special://home/addons/plugin.program.sipclient/resources/media/btn.png</texturenofocus>
+      <label></label>
+      <onleft>1001</onleft><onright>1003</onright><ondown>1005</ondown>
+    </control>
+    <control type="label" id="1102"><posx>700</posx><posy>286</posy><width>520</width><height>52</height>
+      <label>成员2</label><font>sipname</font><textcolor>FFE8F1F6</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1002)</visible></control>
+    <control type="label" id="1202"><posx>700</posx><posy>342</posy><width>520</width><height>44</height>
+      <label>6004</label><font>sipnum</font><textcolor>FF9FB0BF</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1002)</visible></control>
+    <control type="label" id="1302"><posx>700</posx><posy>280</posy><width>520</width><height>116</height>
+      <label></label><font>sipname</font><textcolor>FF06302E</textcolor><align>center</align><aligny>center</aligny>
+      <visible>Control.HasFocus(1002)</visible></control>
+    <control type="button" id="1003">
+      <posx>1260</posx><posy>236</posy><width>520</width><height>200</height>
+      <texturefocus>special://home/addons/plugin.program.sipclient/resources/media/btn_focus.png</texturefocus>
+      <texturenofocus colordiffuse="FF3A4A5E">special://home/addons/plugin.program.sipclient/resources/media/btn.png</texturenofocus>
+      <label></label>
+      <onleft>1002</onleft><ondown>1006</ondown>
+    </control>
+    <control type="label" id="1103"><posx>1260</posx><posy>286</posy><width>520</width><height>52</height>
+      <label>成员3</label><font>sipname</font><textcolor>FFE8F1F6</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1003)</visible></control>
+    <control type="label" id="1203"><posx>1260</posx><posy>342</posy><width>520</width><height>44</height>
+      <label>6005</label><font>sipnum</font><textcolor>FF9FB0BF</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1003)</visible></control>
+    <control type="label" id="1303"><posx>1260</posx><posy>280</posy><width>520</width><height>116</height>
+      <label></label><font>sipname</font><textcolor>FF06302E</textcolor><align>center</align><aligny>center</aligny>
+      <visible>Control.HasFocus(1003)</visible></control>
+    <control type="button" id="1004">
+      <posx>140</posx><posy>476</posy><width>520</width><height>200</height>
+      <texturefocus>special://home/addons/plugin.program.sipclient/resources/media/btn_focus.png</texturefocus>
+      <texturenofocus colordiffuse="FF3A4A5E">special://home/addons/plugin.program.sipclient/resources/media/btn.png</texturenofocus>
+      <label></label>
+      <onright>1005</onright><onup>1001</onup><ondown>1007</ondown>
+    </control>
+    <control type="label" id="1104"><posx>140</posx><posy>526</posy><width>520</width><height>52</height>
+      <label>成员4</label><font>sipname</font><textcolor>FFE8F1F6</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1004)</visible></control>
+    <control type="label" id="1204"><posx>140</posx><posy>582</posy><width>520</width><height>44</height>
+      <label>6006</label><font>sipnum</font><textcolor>FF9FB0BF</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1004)</visible></control>
+    <control type="label" id="1304"><posx>140</posx><posy>520</posy><width>520</width><height>116</height>
+      <label></label><font>sipname</font><textcolor>FF06302E</textcolor><align>center</align><aligny>center</aligny>
+      <visible>Control.HasFocus(1004)</visible></control>
+    <control type="button" id="1005">
+      <posx>700</posx><posy>476</posy><width>520</width><height>200</height>
+      <texturefocus>special://home/addons/plugin.program.sipclient/resources/media/btn_focus.png</texturefocus>
+      <texturenofocus colordiffuse="FF3A4A5E">special://home/addons/plugin.program.sipclient/resources/media/btn.png</texturenofocus>
+      <label></label>
+      <onleft>1004</onleft><onright>1006</onright><onup>1002</onup><ondown>1008</ondown>
+    </control>
+    <control type="label" id="1105"><posx>700</posx><posy>526</posy><width>520</width><height>52</height>
+      <label>成员5</label><font>sipname</font><textcolor>FFE8F1F6</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1005)</visible></control>
+    <control type="label" id="1205"><posx>700</posx><posy>582</posy><width>520</width><height>44</height>
+      <label>6007</label><font>sipnum</font><textcolor>FF9FB0BF</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1005)</visible></control>
+    <control type="label" id="1305"><posx>700</posx><posy>520</posy><width>520</width><height>116</height>
+      <label></label><font>sipname</font><textcolor>FF06302E</textcolor><align>center</align><aligny>center</aligny>
+      <visible>Control.HasFocus(1005)</visible></control>
+    <control type="button" id="1006">
+      <posx>1260</posx><posy>476</posy><width>520</width><height>200</height>
+      <texturefocus>special://home/addons/plugin.program.sipclient/resources/media/btn_focus.png</texturefocus>
+      <texturenofocus colordiffuse="FF3A4A5E">special://home/addons/plugin.program.sipclient/resources/media/btn.png</texturenofocus>
+      <label></label>
+      <onleft>1005</onleft><onup>1003</onup><ondown>1009</ondown>
+    </control>
+    <control type="label" id="1106"><posx>1260</posx><posy>526</posy><width>520</width><height>52</height>
+      <label>成员6</label><font>sipname</font><textcolor>FFE8F1F6</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1006)</visible></control>
+    <control type="label" id="1206"><posx>1260</posx><posy>582</posy><width>520</width><height>44</height>
+      <label>6008</label><font>sipnum</font><textcolor>FF9FB0BF</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1006)</visible></control>
+    <control type="label" id="1306"><posx>1260</posx><posy>520</posy><width>520</width><height>116</height>
+      <label></label><font>sipname</font><textcolor>FF06302E</textcolor><align>center</align><aligny>center</aligny>
+      <visible>Control.HasFocus(1006)</visible></control>
+    <control type="button" id="1007">
+      <posx>140</posx><posy>716</posy><width>520</width><height>200</height>
+      <texturefocus>special://home/addons/plugin.program.sipclient/resources/media/btn_focus.png</texturefocus>
+      <texturenofocus colordiffuse="FF3A4A5E">special://home/addons/plugin.program.sipclient/resources/media/btn.png</texturenofocus>
+      <label></label>
+      <onright>1008</onright><onup>1004</onup>
+    </control>
+    <control type="label" id="1107"><posx>140</posx><posy>766</posy><width>520</width><height>52</height>
+      <label>成员7</label><font>sipname</font><textcolor>FFE8F1F6</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1007)</visible></control>
+    <control type="label" id="1207"><posx>140</posx><posy>822</posy><width>520</width><height>44</height>
+      <label>6009</label><font>sipnum</font><textcolor>FF9FB0BF</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1007)</visible></control>
+    <control type="label" id="1307"><posx>140</posx><posy>760</posy><width>520</width><height>116</height>
+      <label></label><font>sipname</font><textcolor>FF06302E</textcolor><align>center</align><aligny>center</aligny>
+      <visible>Control.HasFocus(1007)</visible></control>
+    <control type="button" id="1008">
+      <posx>700</posx><posy>716</posy><width>520</width><height>200</height>
+      <texturefocus>special://home/addons/plugin.program.sipclient/resources/media/btn_focus.png</texturefocus>
+      <texturenofocus colordiffuse="FF3A4A5E">special://home/addons/plugin.program.sipclient/resources/media/btn.png</texturenofocus>
+      <label></label>
+      <onleft>1007</onleft><onright>1009</onright><onup>1005</onup>
+    </control>
+    <control type="label" id="1108"><posx>700</posx><posy>766</posy><width>520</width><height>52</height>
+      <label>成员8</label><font>sipname</font><textcolor>FFE8F1F6</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1008)</visible></control>
+    <control type="label" id="1208"><posx>700</posx><posy>822</posy><width>520</width><height>44</height>
+      <label>6010</label><font>sipnum</font><textcolor>FF9FB0BF</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1008)</visible></control>
+    <control type="label" id="1308"><posx>700</posx><posy>760</posy><width>520</width><height>116</height>
+      <label></label><font>sipname</font><textcolor>FF06302E</textcolor><align>center</align><aligny>center</aligny>
+      <visible>Control.HasFocus(1008)</visible></control>
+    <control type="button" id="1009">
+      <posx>1260</posx><posy>716</posy><width>520</width><height>200</height>
+      <texturefocus>special://home/addons/plugin.program.sipclient/resources/media/btn_focus.png</texturefocus>
+      <texturenofocus colordiffuse="FF3A4A5E">special://home/addons/plugin.program.sipclient/resources/media/btn.png</texturenofocus>
+      <label></label>
+      <onleft>1008</onleft><onup>1006</onup>
+    </control>
+    <control type="label" id="1109"><posx>1260</posx><posy>766</posy><width>520</width><height>52</height>
+      <label>成员9</label><font>sipname</font><textcolor>FFE8F1F6</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1009)</visible></control>
+    <control type="label" id="1209"><posx>1260</posx><posy>822</posy><width>520</width><height>44</height>
+      <label>6011</label><font>sipnum</font><textcolor>FF9FB0BF</textcolor><align>center</align><aligny>center</aligny>
+      <visible>!Control.HasFocus(1009)</visible></control>
+    <control type="label" id="1309"><posx>1260</posx><posy>760</posy><width>520</width><height>116</height>
+      <label></label><font>sipname</font><textcolor>FF06302E</textcolor><align>center</align><aligny>center</aligny>
+      <visible>Control.HasFocus(1009)</visible></control>
+    <control type="label"><posx>0</posx><posy>952</posy><width>1920</width><height>44</height>
+      <label>方向键 选择    OK 拨号    菜单键 设置</label><font>siptiny</font><textcolor>FF6C7A8A</textcolor><align>center</align><aligny>center</aligny></control>
+  </controls>
+</window>

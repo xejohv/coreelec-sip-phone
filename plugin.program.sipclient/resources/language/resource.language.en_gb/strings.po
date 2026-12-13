@@ -1,0 +1,163 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: plugin.program.sipclient\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+
+msgctxt "#30001"
+msgid "SIP account"
+msgstr "SIP account"
+
+msgctxt "#30010"
+msgid "SIP server"
+msgstr "SIP server"
+
+msgctxt "#30011"
+msgid "Host or host:port, e.g. sip.example.com or 192.168.1.10:5060"
+msgstr "Host or host:port, e.g. sip.example.com or 192.168.1.10:5060"
+
+msgctxt "#30012"
+msgid "User / extension"
+msgstr "User / extension"
+
+msgctxt "#30013"
+msgid "Username used for REGISTER, e.g. 1001"
+msgstr "Username used for REGISTER, e.g. 1001"
+
+msgctxt "#30014"
+msgid "Password"
+msgstr "Password"
+
+msgctxt "#30016"
+msgid "Transport"
+msgstr "Transport"
+
+msgctxt "#30017"
+msgid "UDP has the best compatibility; TLS needs a valid certificate chain"
+msgstr "UDP has the best compatibility; TLS needs a valid certificate chain"
+
+msgctxt "#30018"
+msgid "UDP"
+msgstr "UDP"
+
+msgctxt "#30019"
+msgid "TCP"
+msgstr "TCP"
+
+msgctxt "#30020"
+msgid "TLS"
+msgstr "TLS"
+
+msgctxt "#30021"
+msgid "Local SIP port"
+msgstr "Local SIP port"
+
+msgctxt "#30022"
+msgid "Outbound proxy"
+msgstr "Outbound proxy"
+
+msgctxt "#30023"
+msgid "Leave empty for direct routing, e.g. sip:192.168.1.10:5060"
+msgstr "Leave empty for direct routing, e.g. sip:192.168.1.10:5060"
+
+msgctxt "#30024"
+msgid "STUN server"
+msgstr "STUN server"
+
+msgctxt "#30025"
+msgid "Optional, e.g. stun.l.google.com:19302"
+msgstr "Optional, e.g. stun.l.google.com:19302"
+
+msgctxt "#30100"
+msgid "Audio"
+msgstr "Audio"
+
+msgctxt "#30101"
+msgid "ALSA device"
+msgstr "ALSA device"
+
+msgctxt "#30102"
+msgid "default follows the system; hw:0,0 / plughw:0,1 are also valid"
+msgstr "default follows the system; hw:0,0 / plughw:0,1 are also valid"
+
+msgctxt "#30103"
+msgid "Jitter buffer (ms)"
+msgstr "Jitter buffer (ms)"
+
+msgctxt "#30104"
+msgid "Opus bitrate (bit/s)"
+msgstr "Opus bitrate (bit/s)"
+
+msgctxt "#30200"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "#30201"
+msgid "Enable video"
+msgstr "Enable video"
+
+msgctxt "#30202"
+msgid "Disable for audio-only calls"
+msgstr "Disable for audio-only calls"
+
+msgctxt "#30203"
+msgid "Video source"
+msgstr "Video source"
+
+msgctxt "#30204"
+msgid "none = receive only; v4l2,/dev/video0 for a USB UVC camera"
+msgstr "Only none is supported in this build: receive-only video"
+
+msgctxt "#30205"
+msgid "Video size"
+msgstr "Video size"
+
+msgctxt "#30206"
+msgid "Video bitrate (bit/s)"
+msgstr "Video bitrate (bit/s)"
+
+msgctxt "#30207"
+msgid "Video frame rate"
+msgstr "Video frame rate"
+
+msgctxt "#30208"
+msgid "Display device"
+msgstr "Display device"
+
+msgctxt "#30209"
+msgid "Usually /dev/fb0"
+msgstr "Usually /dev/fb0"
+
+msgctxt "#30300"
+msgid "Call"
+msgstr "Call"
+
+msgctxt "#30301"
+msgid "Auto answer"
+msgstr "Auto answer"
+
+msgctxt "#30302"
+msgid "Max call duration (sec)"
+msgstr "Max call duration (sec)"
+
+msgctxt "#30303"
+msgid "Hang up and restore Kodi afterwards, avoids a stuck fullscreen"
+msgstr "Hang up and restore Kodi afterwards, avoids a stuck fullscreen"
+
+msgctxt "#30304"
+msgid "Fullscreen remote video"
+msgstr "Fullscreen remote video"
+
+msgctxt "#30305"
+msgid "Answer incoming calls automatically and take over the screen"
+msgstr "来电自动接听，并自动让出屏幕全屏显示"
+
+msgctxt "#30306"
+msgid "Auto answer delay (sec)"
+msgstr "自动接听等待（秒）"
+
+msgctxt "#30307"
+msgid "Incoming call rings this long before being answered automatically"
+msgstr "来电响铃这么久后自动接听"

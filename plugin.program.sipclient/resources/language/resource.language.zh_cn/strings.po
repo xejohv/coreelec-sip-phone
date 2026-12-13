@@ -1,0 +1,163 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: plugin.program.sipclient\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+
+msgctxt "#30001"
+msgid "SIP account"
+msgstr "SIP 账号"
+
+msgctxt "#30010"
+msgid "SIP server"
+msgstr "SIP 服务器"
+
+msgctxt "#30011"
+msgid "Host or host:port, e.g. sip.example.com or 192.168.1.10:5060"
+msgstr "域名或 IP，可带端口，例如 sip.example.com 或 192.168.1.10:5060"
+
+msgctxt "#30012"
+msgid "User / extension"
+msgstr "用户名 / 分机号"
+
+msgctxt "#30013"
+msgid "Username used for REGISTER, e.g. 1001"
+msgstr "注册用的用户名，例如 1001"
+
+msgctxt "#30014"
+msgid "Password"
+msgstr "密码"
+
+msgctxt "#30016"
+msgid "Transport"
+msgstr "传输协议"
+
+msgctxt "#30017"
+msgid "UDP has the best compatibility; TLS needs a valid certificate chain"
+msgstr "UDP 兼容性最好；TLS 需要服务器证书链正确"
+
+msgctxt "#30018"
+msgid "UDP"
+msgstr "UDP"
+
+msgctxt "#30019"
+msgid "TCP"
+msgstr "TCP"
+
+msgctxt "#30020"
+msgid "TLS"
+msgstr "TLS"
+
+msgctxt "#30021"
+msgid "Local SIP port"
+msgstr "本地 SIP 端口"
+
+msgctxt "#30022"
+msgid "Outbound proxy"
+msgstr "出站代理 (Outbound Proxy)"
+
+msgctxt "#30023"
+msgid "Leave empty for direct routing, e.g. sip:192.168.1.10:5060"
+msgstr "留空表示直连，例如 sip:192.168.1.10:5060"
+
+msgctxt "#30024"
+msgid "STUN server"
+msgstr "STUN 服务器"
+
+msgctxt "#30025"
+msgid "Optional, e.g. stun.l.google.com:19302"
+msgstr "可选，例如 stun.l.google.com:19302"
+
+msgctxt "#30100"
+msgid "Audio"
+msgstr "音频"
+
+msgctxt "#30101"
+msgid "ALSA device"
+msgstr "ALSA 设备"
+
+msgctxt "#30102"
+msgid "default follows the system; hw:0,0 / plughw:0,1 are also valid"
+msgstr "default 跟随系统；也可写 hw:0,0 或 plughw:0,1"
+
+msgctxt "#30103"
+msgid "Jitter buffer (ms)"
+msgstr "抖动缓冲 (毫秒)"
+
+msgctxt "#30104"
+msgid "Opus bitrate (bit/s)"
+msgstr "Opus 码率 (bit/s)"
+
+msgctxt "#30200"
+msgid "Video"
+msgstr "视频"
+
+msgctxt "#30201"
+msgid "Enable video"
+msgstr "启用视频"
+
+msgctxt "#30202"
+msgid "Disable for audio-only calls"
+msgstr "关闭后为纯语音通话"
+
+msgctxt "#30203"
+msgid "Video source"
+msgstr "视频源"
+
+msgctxt "#30204"
+msgid "none = receive only; v4l2,/dev/video0 for a USB UVC camera"
+msgstr "当前版本仅支持 none：只接收远端画面"
+
+msgctxt "#30205"
+msgid "Video size"
+msgstr "视频分辨率"
+
+msgctxt "#30206"
+msgid "Video bitrate (bit/s)"
+msgstr "视频码率 (bit/s)"
+
+msgctxt "#30207"
+msgid "Video frame rate"
+msgstr "视频帧率"
+
+msgctxt "#30208"
+msgid "Display device"
+msgstr "显示设备"
+
+msgctxt "#30209"
+msgid "Usually /dev/fb0"
+msgstr "一般为 /dev/fb0"
+
+msgctxt "#30300"
+msgid "Call"
+msgstr "通话"
+
+msgctxt "#30301"
+msgid "Auto answer"
+msgstr "自动接听"
+
+msgctxt "#30302"
+msgid "Max call duration (sec)"
+msgstr "通话最长时长 (秒)"
+
+msgctxt "#30303"
+msgid "Hang up and restore Kodi afterwards, avoids a stuck fullscreen"
+msgstr "到时自动挂断并恢复 Kodi，防止卡在全屏"
+
+msgctxt "#30304"
+msgid "Fullscreen remote video"
+msgstr "全屏显示远端画面"
+
+msgctxt "#30305"
+msgid "Answer incoming calls automatically and take over the screen"
+msgstr "来电自动接听，并自动让出屏幕全屏显示"
+
+msgctxt "#30306"
+msgid "Auto answer delay (sec)"
+msgstr "自动接听等待（秒）"
+
+msgctxt "#30307"
+msgid "Incoming call rings this long before being answered automatically"
+msgstr "来电响铃这么久后自动接听"

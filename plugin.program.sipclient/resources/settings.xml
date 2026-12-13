@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<settings>
+  <category label="账号">
+    <setting id="server" type="text" label="服务器地址" default="192.168.10.12"/>
+    <setting id="port" type="number" label="SIP 端口" default="5060"/>
+    <setting id="transport" type="labelenum" label="传输协议" values="udp|tcp" default="udp"/>
+    <setting id="user" type="text" label="账号" default="6005"/>
+    <setting id="password" type="text" label="密码" option="hidden" default=""/>
+    <setting id="sip_port" type="number" label="本地 SIP 端口" default="5060"/>
+    <setting id="rtp_port" type="number" label="本地 RTP 起始端口" default="4000"/>
+  </category>
+  <category label="通话">
+    <setting id="autoanswer_ms" type="number" label="自动接听（毫秒，0=手动）" default="5000"/>
+    <setting id="video" type="bool" label="启用视频" default="true"/>
+    <setting id="audio_out" type="text" label="播放设备关键字（hdmi / default / USB）" default="hdmi"/>
+    <setting id="audio_in" type="text" label="录音设备关键字（留空=默认；USB 麦克风填 USB）" default=""/>
+    <setting id="kodi_stop" type="bool" label="通话时彻底停止 Kodi（旧模式）" default="false"/>
+  </category>
+  <category label="成员号码">
+    <setting id="m1" type="number" label="第 1 格号码（成员1）" default="6003"/>
+    <setting id="m2" type="number" label="第 2 格号码（成员2）" default="6004"/>
+    <setting id="m3" type="number" label="第 3 格号码（成员3）" default="6005"/>
+    <setting id="m4" type="number" label="第 4 格号码（成员4）" default="6006"/>
+    <setting id="m5" type="number" label="第 5 格号码（成员5）" default="6007"/>
+    <setting id="m6" type="number" label="第 6 格号码（成员6）" default="6008"/>
+    <setting id="m7" type="number" label="第 7 格号码（成员7）" default="6009"/>
+    <setting id="m8" type="number" label="第 8 格号码（成员8）" default="6010"/>
+    <setting id="m9" type="number" label="第 9 格号码（成员9）" default="6011"/>
+  </category>
+</settings>

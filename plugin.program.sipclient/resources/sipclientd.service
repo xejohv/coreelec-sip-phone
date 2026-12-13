@@ -1,0 +1,18 @@
+[Unit]
+Description=SIP Client Daemon (pjsua2, voice/video/IM)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=SIP_HOME=/storage/.config/sipclient
+Environment=HOME=/storage
+Environment=ALSA_CONFIG_PATH=/usr/share/alsa/alsa.conf
+ExecStart=/storage/.kodi/addons/plugin.program.sipclient/bin/sipclientd
+Restart=always
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

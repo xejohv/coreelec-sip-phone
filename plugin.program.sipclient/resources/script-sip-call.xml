@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+  <defaultcontrol always="true">2011</defaultcontrol>
+  <coordinates>
+    <system>0</system>
+    <posx>0</posx>
+    <posy>0</posy>
+  </coordinates>
+  <controls>
+    <!-- ================= 语音模式：全屏 ================= -->
+    <control type="image">
+      <posx>0</posx>
+      <posy>0</posy>
+      <width>1920</width>
+      <height>1080</height>
+      <texture>special://home/addons/plugin.program.sipclient/resources/media/bg.png</texture>
+      <visible>String.IsNotEqual(Window.Property(sip_video),true)</visible>
+    </control>
+    <control type="image">
+      <posx>-40</posx>
+      <posy>-40</posy>
+      <width>2000</width>
+      <height>1160</height>
+      <texture border="0">special://home/addons/plugin.program.sipclient/resources/media/btn.png</texture>
+      <colordiffuse>FF0A0E13</colordiffuse>
+      <visible>String.IsNotEqual(Window.Property(sip_video),true)</visible>
+    </control>
+
+    <!-- 状态：来电 / 正在呼叫 / 通话中 -->
+    <control type="label">
+      <posx>0</posx>
+      <posy>132</posy>
+      <width>1920</width>
+      <height>50</height>
+      <label>$INFO[Window.Property(sip_call_status)]</label>
+      <font>siptiny</font>
+      <textcolor>FF8896A6</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <visible>String.IsNotEqual(Window.Property(sip_video),true)</visible>
+    </control>
+
+    <!-- 号码（主信息） -->
+    <control type="label">
+      <posx>0</posx>
+      <posy>200</posy>
+      <width>1920</width>
+      <height>124</height>
+      <label>$INFO[Window.Property(sip_peer_num)]</label>
+      <font>sipbig</font>
+      <textcolor>FFF2F5F8</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <visible>String.IsNotEqual(Window.Property(sip_video),true)</visible>
+    </control>
+
+    <!-- 成员名 -->
+    <control type="label">
+      <posx>0</posx>
+      <posy>292</posy>
+      <width>1920</width>
+      <height>52</height>
+      <label>$INFO[Window.Property(sip_peer_name)]</label>
+      <font>siptext</font>
+      <textcolor>FF9FD8FF</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <visible>String.IsNotEqual(Window.Property(sip_video),true)</visible>
+    </control>
+
+    <!-- 通话计时 -->
+    <control type="label">
+      <posx>0</posx>
+      <posy>404</posy>
+      <width>1920</width>
+      <height>86</height>
+      <label>$INFO[Window.Property(sip_timer)]</label>
+      <font>sipmid</font>
+      <textcolor>FF7ED957</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <visible>String.IsNotEqual(Window.Property(sip_video),true)</visible>
+    </control>
+
+    <!-- 语音/视频 + 倒计时提示 -->
+    <control type="label">
+      <posx>0</posx>
+      <posy>502</posy>
+      <width>1920</width>
+      <height>52</height>
+      <label>$INFO[Window.Property(sip_hint)]</label>
+      <font>siptext</font>
+      <textcolor>FFFFD070</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <visible>String.IsNotEqual(Window.Property(sip_video),true)</visible>
+    </control>
+
+    <control type="button" id="2010">
+      <posx>450</posx>
+      <posy>790</posy>
+      <width>380</width>
+      <height>110</height>
+      <label>接听</label>
+      <visible>String.IsEqual(Window.Property(sip_show_answer),true)</visible>
+      <font>sipbtn</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus>special://home/addons/plugin.program.sipclient/resources/media/btn_focus.png</texturefocus>
+      <texturenofocus colordiffuse="FF3A4A5E">special://home/addons/plugin.program.sipclient/resources/media/btn.png</texturenofocus>
+    </control>
+
+    <control type="button" id="2011">
+      <posx>1010</posx>
+      <posy>790</posy>
+      <width>380</width>
+      <height>110</height>
+      <label>挂断</label>
+      <font>sipbtn</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus>special://home/addons/plugin.program.sipclient/resources/media/btn_focus.png</texturefocus>
+      <texturenofocus colordiffuse="FF3A4A5E">special://home/addons/plugin.program.sipclient/resources/media/btn.png</texturenofocus>
+      <visible>String.IsNotEqual(Window.Property(sip_video),true)</visible>
+    </control>
+
+    <control type="label">
+      <posx>0</posx>
+      <posy>960</posy>
+      <width>1920</width>
+      <height>44</height>
+      <label>方向键 选择    OK 确认    返回 挂断</label>
+      <font>siptiny</font>
+      <textcolor>FF6C7A8A</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <visible>String.IsNotEqual(Window.Property(sip_video),true)</visible>
+    </control>
+
+    <!-- ================= 视频模式：底部浮条 ================= -->
+    <control type="image">
+      <posx>0</posx>
+      <posy>934</posy>
+      <width>1920</width>
+      <height>146</height>
+      <texture border="0">special://home/addons/plugin.program.sipclient/resources/media/btn.png</texture>
+      <colordiffuse>D9101418</colordiffuse>
+      <visible>String.IsEqual(Window.Property(sip_video),true)</visible>
+    </control>
+    <control type="image">
+      <posx>0</posx>
+      <posy>932</posy>
+      <width>1920</width>
+      <height>3</height>
+      <texture border="0">special://home/addons/plugin.program.sipclient/resources/media/btn.png</texture>
+      <colordiffuse>FF7ED957</colordiffuse>
+      <visible>String.IsEqual(Window.Property(sip_video),true)</visible>
+    </control>
+
+    <control type="label">
+      <posx>90</posx>
+      <posy>952</posy>
+      <width>900</width>
+      <height>56</height>
+      <label>$INFO[Window.Property(sip_peer_num)]</label>
+      <font>siptext</font>
+      <textcolor>FFF2F5F8</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <visible>String.IsEqual(Window.Property(sip_video),true)</visible>
+    </control>
+    <control type="label">
+      <posx>90</posx>
+      <posy>1006</posy>
+      <width>900</width>
+      <height>46</height>
+      <label>$INFO[Window.Property(sip_peer_name)]  $INFO[Window.Property(sip_timer)]</label>
+      <font>siptiny</font>
+      <textcolor>FF7ED957</textcolor>
+      <align>left</align>
+      <aligny>center</aligny>
+      <visible>String.IsEqual(Window.Property(sip_video),true)</visible>
+    </control>
+
+    <control type="button" id="2012">
+      <posx>1560</posx>
+      <posy>956</posy>
+      <width>280</width>
+      <height>100</height>
+      <label>挂断</label>
+      <font>sipbtn</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <align>center</align>
+      <aligny>center</aligny>
+      <texturefocus>special://home/addons/plugin.program.sipclient/resources/media/btn_focus.png</texturefocus>
+      <texturenofocus colordiffuse="FFB03030">special://home/addons/plugin.program.sipclient/resources/media/btn.png</texturenofocus>
+      <visible>String.IsEqual(Window.Property(sip_video),true)</visible>
+    </control>
+  </controls>
+</window>
