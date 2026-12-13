@@ -5,8 +5,13 @@ set -e
 
 REPO="xejohv/coreelec-sip-phone"
 ASSET="sipclient-addon.zip"
-# 国内访问 GitHub 慢时可以加镜像前缀，例如：SIP_MIRROR=https://ghfast.top/
-DL_URL="${SIP_MIRROR:-}https://github.com/$REPO/releases/latest/download/$ASSET"
+REL="https://github.com/$REPO/releases/latest/download"
+# 下载源按顺序尝试：直连 → 镜像。SIP_MIRROR 可指定优先使用的镜像前缀。
+if [ -n "${SIP_MIRROR:-}" ]; then
+  SOURCES="${SIP_MIRROR}${REL}/|${REL}/|https://gh-proxy.com/${REL}/"
+else
+  SOURCES="${REL}/|https://gh-proxy.com/${REL}/|https://ghfast.top/${REL}/"
+fi
 
 ADDON_DIR="/storage/.kodi/addons/plugin.program.sipclient"
 CFG_DIR="/storage/.config/sipclient"
@@ -76,10 +81,28 @@ TMP="$(mktemp -d /storage/.cache/sipinst.XXXXXX)"
 trap 'rm -rf "$TMP"' EXIT
 
 say "下载安装包"
-fetch "$DL_URL" "$TMP/$ASSET" || die "下载失败。检查网络；若在墙内可加镜像前缀重试：
-   SIP_MIRROR=https://ghfast.top/ sh install.sh ..."
-SIZE="$(wc -c < "$TMP/$ASSET" | tr -d ' ')"
-[ "$SIZE" -gt 1000000 ] || die "下载的文件只有 ${SIZE} 字节，不是完整安装包"
+OLDIFS="$IFS"
+IFS='|'
+GOT=0
+for BASE in $SOURCES; do
+  IFS="$OLDIFS"
+  echo "   尝试 $BASE"
+  if fetch "$BASE$ASSET" "$TMP/$ASSET" 2>/dev/null; then
+    SIZE="$(wc -c < "$TMP/$ASSET" | tr -d ' ')"
+    if [ "$SIZE" -gt 1000000 ]; then
+      echo "   成功，$SIZE 字节"
+      GOT=1
+      break
+    fi
+    echo "   文件不完整（$SIZE 字节），换下一个源"
+  else
+    echo "   失败，换下一个源"
+  fi
+  IFS='|'
+done
+IFS="$OLDIFS"
+[ "$GOT" = "1" ] || die "所有下载源都失败。请检查盒子能否上网，或手动下载安装包后执行：
+   unzip -o sipclient-addon.zip -d /storage/.kodi/addons/"
 
 say "解压"
 unzip -q -o "$TMP/$ASSET" -d "$TMP" || die "解压失败，安装包可能损坏"
