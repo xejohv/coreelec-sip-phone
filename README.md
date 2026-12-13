@@ -20,25 +20,22 @@ x86 盒子、ARM64 系统不能直接用本仓库的二进制。
 SSH 登录盒子（默认用户 `root`，密码 `coreelec`），执行：
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/xejohv/coreelec-sip-phone/main/install.sh | sh
+curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/xejohv/coreelec-sip-phone/main/install.sh | sh
 ```
 
 脚本会依次问你三件事：服务器 IP、分机号、密码，然后自动下载、安装、注册开机自启。
 
+> 前面那段 `gh-proxy.com/` 是国内访问 GitHub 的镜像。机器能直连 GitHub 的话，去掉它就等价于：
+> `curl -fsSL https://raw.githubusercontent.com/xejohv/coreelec-sip-phone/main/install.sh | sh`
+
 想全自动、不要交互，把参数跟在后面：
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/xejohv/coreelec-sip-phone/main/install.sh | sh -s -- 192.168.1.10 6005 '你的密码'
-curl -fsSL https://raw.githubusercontent.com/xejohv/coreelec-sip-phone/main/install.sh | sh -s -- 192.168.1.10 6005 '你的密码' --restart-kodi
+curl -fsSL https://gh-proxy.com/https://raw.githubusercontent.com/xejohv/coreelec-sip-phone/main/install.sh \
+  | sh -s -- 192.168.1.10 6005 '你的密码'
 ```
 
-安装完还需要重启 Kodi，插件才会出现在「程序」里：
-
-```sh
-systemctl restart kodi
-```
-
-加 `--restart-kodi` 可以让脚本自己重启，但那会打断正在播放的电视，所以默认交给你手动决定。
+加 `--restart-kodi` 可以让脚本装完顺手重启 Kodi，但那会打断正在播放的电视，所以默认交给你手动决定。
 
 ### 升级
 
@@ -85,11 +82,16 @@ md5sum /storage/.kodi/addons/plugin.program.sipclient/bin/sipclientd
 
 **下载失败**
 
-GitHub 在墙内不稳，给下载地址加镜像前缀：
+脚本会自己按 直连 GitHub → `gh-proxy.com` → `ghfast.top` 的顺序试。三个都失败时，可以手动下载安装包：
 
 ```sh
-SIP_MIRROR=https://ghfast.top/ sh install.sh 192.168.1.10 6005 '密码'
+cd /storage/.kodi/addons
+curl -fL -O https://gh-proxy.com/https://github.com/xejohv/coreelec-sip-phone/releases/latest/download/sipclient-addon.zip
+unzip -o sipclient-addon.zip
+chmod +x plugin.program.sipclient/bin/sipclientd
 ```
+
+然后照样跑安装脚本让它接上服务与配置，或手动按上文写 `sipclient.conf`。
 
 **服务起不来**
 
