@@ -115,8 +115,8 @@ rm -rf "$ADDON_DIR"
 cp -a "$TMP/plugin.program.sipclient" "$ADDON_DIR"
 chmod 755 "$ADDON_DIR/bin/sipclientd" 2>/dev/null || die "安装包缺少 bin/sipclientd"
 
-VERSION="$(sed -n 's/.*version="\([0-9.]*\)".*/\1/p' "$ADDON_DIR/addon.xml" | head -n 1)"
-echo "   插件版本: $VERSION"
+VERSION="$(grep -m1 '<addon ' "$ADDON_DIR/addon.xml" | sed -n 's/.*version="\([0-9.]*\)".*/\1/p')"
+echo "   插件版本: ${VERSION:-未知}"
 
 # ---------- 配置 ----------
 mkdir -p "$CFG_DIR" "$CFG_DIR/msgs"
@@ -148,8 +148,10 @@ if [ "$WRITE_CONF" = "1" ]; then
 
   # 音频设备：CoreELEC 上是 Amlogic 声卡，用 surround71 才能拿到多声道通路
   AUDIO_OUT=""
+  AUDIO_IN=""
   if grep -qi 'AMLAUGESOUND' /proc/asound/cards 2>/dev/null; then
     AUDIO_OUT="surround71:CARD=AMLAUGESOUND,DEV=0"
+    AUDIO_IN="default:CARD=AMLAUGESOUND"
   fi
 
   say "写入配置 $CONF"
@@ -162,7 +164,7 @@ if [ "$WRITE_CONF" = "1" ]; then
     printf 'sip_port=5060\n'
     printf 'rtp_port=4000\n'
     printf 'audio_out=%s\n' "$AUDIO_OUT"
-    printf 'audio_in=default:CARD=AMLAUGESOUND\n'
+    printf 'audio_in=%s\n' "$AUDIO_IN"
     printf 'autoanswer_ms=5000\n'
     printf 'kodi_stop=0\n'
     printf 'video=1\n'
@@ -189,6 +191,11 @@ if [ "$STATE" != "active" ]; then
 fi
 
 # ---------- 收尾 ----------
+if [ "$WRITE_CONF" != "1" ]; then
+  SRV="$(sed -n 's/^server=//p' "$CONF" | head -n 1)"
+  USR="$(sed -n 's/^user=//p' "$CONF" | head -n 1)"
+fi
+
 say "完成"
 echo "   服务器 : $SRV"
 echo "   分机号 : $USR"
